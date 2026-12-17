@@ -1,139 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruairí McConville | Data Science Portfolio</title>
-    <meta name="description" content="Ruairí McConville's world-class data science portfolio. Explore projects, data visualizations, blog posts, and contact information.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b6e69'/><text x='16' y='21' font-size='14' font-family='sans-serif' fill='white' text-anchor='middle'>RM</text></svg>">
+<style>body{margin:0}</style>
+<title>Ruairí McConville</title>
+<meta name="claude:search" content="Portfolio page for Ruairí McConville, a data scientist with a life sciences background. Shows selected results, publications, skills, experience and contact links in a clean, minimal single-page layout.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Data scientist with a life sciences background, moving further into AI.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* single column; label rail left, content right */
+:root{--bg:#fbfcfc;--fg:#15201f;--mute:#566664;--line:#dce4e3;--accent:#0b6e69}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101616;--fg:#e8eeed;--mute:#9bacaa;--line:#27333290;--accent:#5cc7bd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101616;--fg:#e8eeed;--mute:#9bacaa;--line:#27333290;--accent:#5cc7bd;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:960px;margin:auto;padding-block:24px 64px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.num{font-family:'Space Grotesk',system-ui,sans-serif;text-wrap:balance;line-height:1.2;margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-end;font-size:14px}
+nav a{color:var(--mute);text-decoration:none}
+header{padding-block:72px}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);letter-spacing:-.025em}
+.role{color:var(--accent);font-weight:600;margin:12px 0 24px}
+.lead{font-size:1.25rem;max-width:36em;margin:0 0 28px}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:500}
+section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 40px;border-top:1px solid var(--line);padding-block:48px}
+h2{font-size:1.05rem}
+h3{font-size:1.1rem}
+p{margin:4px 0 0;max-width:62ch}
+ol,ul{list-style:none;margin:0;padding:0;display:grid;gap:32px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;align-items:baseline}
+.num{font-size:1.9rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.meta{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){section,.row{grid-template-columns:minmax(0,1fr)}header{padding-block:48px}}
+/* website layer: sticky bar, full-width hero, card grids */
+:root{--card:#fff;--tint:#eef5f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#172020;--tint:#142120}}
+:root[data-theme="dark"]{--card:#172020;--tint:#142120}
+.wrap{max-width:1080px;padding-block:0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar nav{justify-content:space-between;align-items:center;padding-block:14px}
+nav a.brand{color:var(--fg);font:600 16px 'Space Grotesk',system-ui,sans-serif}
+.menu{display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a:hover{color:var(--accent)}
+header{padding-block:96px 104px}
+h1{max-width:13em}
+.role{margin:0 0 16px}
+.lead{margin-top:24px;color:var(--mute)}
+.links{align-items:center}
+.btn{background:var(--accent);color:var(--bg);border:1px solid var(--accent);border-radius:6px;padding:10px 20px;text-decoration:none}
+.btn.alt{background:none;color:var(--accent)}
+section{display:block;padding-block:72px;scroll-margin-top:60px}
+h2{font-size:1.9rem;margin-bottom:32px}
+#results>ul,#research>ul,#skills>ul,#education>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px!important}
+#results>ul{grid-template-columns:repeat(6,minmax(0,1fr))}
+#results li{grid-column:span 2;display:block;border-top:3px solid var(--accent)}
+#results li:nth-child(n+4){grid-column:span 3}
+#results .num{font-size:2.8rem;margin-bottom:12px}
+#results li,#research li,#skills li,#education li{background:var(--card);border:1px solid var(--line);padding:24px;border-radius:8px}
+#results li{border-top:3px solid var(--accent)}
+#contact{text-align:center}
+#contact p{margin-inline:auto}
+footer{background:var(--tint);color:var(--mute);font-size:14px;padding-block:28px}
+@media(max-width:700px){#results>ul,#research>ul,#skills>ul,#education>ul{grid-template-columns:minmax(0,1fr)}#results li:nth-child(n){grid-column:auto}header{padding-block:56px}.menu{font-size:13px;gap:4px 14px}section{padding-block:48px;scroll-margin-top:96px}}
+</style>
 </head>
 <body>
-    <!-- Social Icons Bar -->
-    <div class="socials" role="navigation" aria-label="Social media links">
-        <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="mailto:your@email.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-    </div>
-
-    <!-- Navigation Bar -->
-    <nav aria-label="Main navigation">
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#blog">Blog</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero" aria-label="Home">
-        <div class="hero-content">
-            <img src="profile.jpg" alt="Profile photo" class="hero-img" />
-            <div>
-                <h1>Ruairí McConville</h1>
-                <p class="tagline">Data Scientist | Quality Engineer | Problem Solver</p>
-                <a href="#projects" class="cta">View My Work</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="container" aria-label="About Me">
-        <h2>About Me</h2>
-        <p>I’m a scientist at heart with a love for solving real-world problems using data. With a BSc in Chemistry and an MSc in Data Science, I’ve spent over 12 years working across R&D, manufacturing, and the medical device world — always at the intersection of quality, technology, and practical problem-solving.
-
-My career has let me dive deep into everything from process design and quality engineering in GMP environments to building data-driven tools that improve decision-making and drive efficiency. I’ve worked with systems like LIMS and MES, automated reporting processes, and applied machine learning and statistical modelling to tackle complex challenges — all with the goal of making operations smarter and more reliable.
-
-I enjoy turning messy, complicated data into clear, actionable insights. Whether it’s optimizing quality systems, improving manufacturing processes, or exploring new ways to apply AI and analytics, I bring curiosity, creativity, and a hands-on approach to every project.
-
-Outside of work, I’m always looking for new things to learn — whether that’s diving into the latest in data science or experimenting with new ideas. I believe good communication and teamwork are just as important as technical skills, and I enjoy collaborating with people to make great ideas happen.
-            </p>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="container" aria-label="Projects">
-        <h2>Projects & Visualizations</h2>
-        <div class="grid">
-            <!-- Project Card Example -->
-            <div class="project">
-                <h3>Production Yield Dashboard</h3>
-                <p>Interactive dashboard for monitoring manufacturing yield using Python, Plotly, and Dash.</p>
-                <div class="project-visual">
-                    <!-- Placeholder for a chart/visualization -->
-                    <canvas id="yieldChart"></canvas>
-                </div>
-                <div class="project-links">
-                    <a href="#" target="_blank">GitHub</a>
-                    <a href="#" target="_blank">Live Demo</a>
-                </div>
-            </div>
-            <div class="project">
-                <h3>Predictive Maintenance Model</h3>
-                <p>Machine learning model to predict equipment failures and optimize maintenance schedules.</p>
-                <div class="project-visual">
-                    <!-- Placeholder for a chart/visualization -->
-                    <canvas id="maintenanceChart"></canvas>
-                </div>
-                <div class="project-links">
-                    <a href="#" target="_blank">GitHub</a>
-                </div>
-            </div>
-            <!-- Add more projects as needed -->
-        </div>
-    </section>
-
-    <!-- Blog Section -->
-    <section id="blog" class="container" aria-label="Blog">
-        <h2>Blog</h2>
-        <div class="blog-list">
-            <article>
-                <h3>Using Python for Automated QC</h3>
-                <p>Streamlining quality control processes with Python scripting...</p>
-                <a href="#">Read More</a>
-            </article>
-            <article>
-                <h3>Machine Learning in Manufacturing</h3>
-                <p>How predictive analytics improves production outcomes...</p>
-                <a href="#">Read More</a>
-            </article>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="container" aria-label="Contact">
-        <h2>Contact</h2>
-        <form action="#" method="POST" aria-label="Contact form">
-            <input type="text" name="name" placeholder="Your Name" required aria-label="Your Name">
-            <input type="email" name="email" placeholder="Your Email" required aria-label="Your Email">
-            <textarea name="message" placeholder="Your Message" required aria-label="Your Message"></textarea>
-            <button type="submit" aria-label="Send message">Send</button>
-        </form>
-    </section>
-
-    <!-- Back to Top Button -->
-    <button id="back-to-top" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up"></i></button>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 Ruairí McConville</p>
-    </footer>
-
-    <script src="script.js"></script>
-    <script>
-    // Back to Top button functionality
-    const backToTopBtn = document.getElementById('back-to-top');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 300) {
-            backToTopBtn.style.display = 'block';
-        } else {
-            backToTopBtn.style.display = 'none';
-        }
-    });
-    backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    </script>
+<div class="bar"><nav class="wrap" aria-label="Sections"><a class="brand" href="#top">Ruairí McConville</a><span class="menu"><a href="#results">Results</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span></nav></div>
+<main class="wrap">
+<header id="top">
+<div class="role">Data scientist</div>
+<h1>From life sciences to data science and AI</h1>
+<p class="lead">I bring over 13 years in regulated life sciences to data science. I know where the data comes from, what it has to stand up to, and how to turn it into decisions. I'm now focusing on machine learning and AI.</p>
+<div class="links"><a class="btn" href="#contact">Get in touch</a><a class="btn alt" href="#results">See my results</a><a href="https://github.com/ruairi-mcc">GitHub</a><a href="https://linkedin.com/in/ruair%C3%AD-mcc">LinkedIn</a></div>
+</header>
+<section id="results"><h2>Selected results</h2><ul><li class="row"><div class="num">42%</div><div><h3>Faster from problem to solution</h3><p>A self-service QC data reporting model across a large network of sites, improving data visibility and literacy.</p></div></li><li class="row"><div class="num">30%</div><div><h3>Less out-of-spec product</h3><p>A seasonal trending and additive-optimisation model built on previously unused LIMS data.</p></div></li><li class="row"><div class="num">23%</div><div><h3>Fewer repeat issues</h3><p>Trend modelling of corrective and preventive actions (CAPA) in Python.</p></div></li><li class="row"><div class="num">14%</div><div><h3>Fewer failed validations</h3><p>Statistical optimisation of validation strategies, led globally.</p></div></li><li class="row"><div class="num">1 FTE</div><div><h3>Saved per week</h3><p>Python automation of HPLC-MS validation data processing, which also cut transcription errors by 100%.</p></div></li></ul></section>
+<section id="research"><h2>Peer-reviewed research</h2><ul><li><h3><a href="https://arxiv.org/abs/2304.02718">Anisotropic Distance Ladder in Pantheon+ Supernovae</a></h3><div class="meta">R. Mc Conville and E. Ó Colgáin</div><p>Tests whether the Hubble constant measured from supernovae is the same in different directions on the sky.</p></li><li><h3><a href="https://arxiv.org/abs/2301.12725">On Redshift Evolution and Negative Dark Energy Density in Pantheon+ Supernovae</a></h3><div class="meta">M. Malekjani, R. Mc Conville, E. Ó Colgáin, S. Pourojaghi and M. M. Sheikh-Jabbari</div><p>Tests whether best-fit cosmological parameters stay constant with redshift, using model comparison, mock simulations and profile distributions.</p></li></ul></section>
+<section id="skills"><h2>Skills</h2><ul style="gap:20px"><li><h3>Machine learning</h3><p>Predictive modelling, time series, regression, classification, multivariate analysis, feature engineering, model evaluation</p></li><li><h3>AI</h3><p>Large language models, natural language processing</p></li><li><h3>Programming</h3><p>Python, SQL, R, NumPy, pandas, scikit-learn, Git</p></li><li><h3>Data engineering and cloud</h3><p>ETL pipelines, data lakes and warehousing, Databricks, GCP</p></li><li><h3>Visualisation</h3><p>Power BI, Tableau, Spotfire, Seaborn, Excel</p></li><li><h3>Regulated industry</h3><p>GMP, ISO 13485, ISO 14971, EU MDR, 21 CFR, Lean Six Sigma</p></li></ul></section>
+<section id="experience"><h2>Experience</h2><ol><li class="row"><div class="meta">2025 – now</div><div><h3>Data Analytics Specialist</h3><div class="meta">Amgen</div><p>Leading a network-wide self-service analytics ecosystem in Databricks and Spotfire. Subject matter expert for data engineering, validation and modelling.</p></div></li><li class="row"><div class="meta">2024 – 2025</div><div><h3>Quality Manager</h3><div class="meta">Biostór</div><p>Built a digital quality management system with near real-time trend analytics and predictive maintenance monitoring.</p></div></li><li class="row"><div class="meta">2022 – 2023</div><div><h3>Senior Design Quality Engineer</h3><div class="meta">Waters</div><p>Statistical modelling for R&D, with stability studies and predictive analyses in Python.</p></div></li><li class="row"><div class="meta">2021 – 2022</div><div><h3>Senior Quality Engineer, NPI Quality Lead</h3><div class="meta">Integer</div><p>Supplier quality and audit analytics, process capability studies and regulatory audits.</p></div></li><li class="row"><div class="meta">2019 – 2021</div><div><h3>Quality Engineer, NPI</h3><div class="meta">Becton Dickinson</div><p>Product transfer of an AV fistula catheter from the US to Ireland, with statistical validation.</p></div></li><li class="row"><div class="meta">2017 – 2019</div><div><h3>Quality &amp; Packaging Manager</h3><div class="meta">Yellowbelly Beer</div><p>Built the full quality system for brewing operations.</p></div></li><li class="row"><div class="meta">2012 – 2017</div><div><h3>Quality Operations Manager</h3><div class="meta">Danone</div><p>Data-driven Lean Six Sigma work and commissioning of €50M production lines, adding 60K tonnes of output.</p></div></li></ol></section>
+<section id="education"><h2>Education</h2><ul style="gap:20px"><li><h3>MSc Computing (Data Science)</h3><div class="meta">Atlantic Technological University, 2021–2023</div></li><li><h3>BSc (Hons) Chemistry</h3><div class="meta">University College Dublin, 2007–2011</div></li></ul></section>
+<section id="contact"><h2>Contact</h2><div><h3>Hiring for data science or AI? I'd like to hear from you.</h3><p><a href="mailto:mcconvilleruairi@gmail.com">mcconvilleruairi@gmail.com</a></p><p><a href="https://linkedin.com/in/ruair%C3%AD-mcc">LinkedIn</a> · <a href="https://github.com/ruairi-mcc">GitHub</a></p></div></section>
+</main>
+<footer><div class="wrap">Ruairí McConville · Data science and AI</div></footer>
 </body>
 </html>
